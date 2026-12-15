@@ -8,6 +8,8 @@
     {{- range .GetTerms "tags" }} · <a href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}
   </p>
   {{- end }}
+  <div class="prose{{ if eq .Section "posts" }} drop-cap{{ end }}">
   {{ .Content }}
+  </div>
 </article>
 {{ end }}
