@@ -6,7 +6,7 @@
   --border: light-dark(#b5d2f3, #29446f);
   --azure: light-dark(#0066cc, #6bb5ff);
   --orchid: light-dark(#a844a4, #eba6e8);
-  --band: light-dark(#0b5cbf, #0f55ad);
+  --band: light-dark(#315b8f, #1b3761);
   --display: 'Grenze Gotisch', 'EB Garamond', serif;
   --gutter: max(1.25rem, (100% - 46rem) / 2);
   --menu-width: 17rem;
@@ -49,11 +49,11 @@ hr { height: 20px; width: 168px; margin: 3rem auto; border: 0; background: url(/
 }
 .site-header-inner { padding: 1rem 1.25rem .75rem; }
 .site-header a { color: inherit; text-decoration: none; }
-.site-header a:hover, .site-header a[aria-current] { color: #fbcdf8; }
+.site-header a:hover, .site-header a[aria-current] { color: #f3cdf0; }
 .site-header ul { list-style: none; margin: 0; padding: 0; }
 .site-header nav > ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .brand { display: block; margin: 0; font: 500 2.25rem/1.1 var(--display); }
-.is-home .brand { font-size: clamp(3.25rem, 17vw, 6rem); color: #fbcdf8; }
+.is-home .brand { font-size: clamp(3.25rem, 17vw, 6rem); color: #f3cdf0; }
 .tagline { margin: .5rem 0 1rem; font-style: italic; line-height: 1.4; color: #dcebff; }
 .tagline, .nav-posts { display: none; }
 .is-home .tagline { display: block; }
@@ -68,7 +68,7 @@ hr { height: 20px; width: 168px; margin: 3rem auto; border: 0; background: url(/
     mask: url(/ornaments/lace-vertical.svg) 0 0 / 36px 48px repeat-y;
   }
   .site-header-inner { height: 100%; padding: 2rem 1.5rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #ffffff55 transparent; }
-  .site-header .brand, .is-home .brand { font-size: 3.25rem; color: #fbcdf8; }
+  .site-header .brand, .is-home .brand { font-size: 3.25rem; color: #f3cdf0; }
   .site-header .tagline { display: block; margin-bottom: 2rem; font-size: 1.1rem; }
   .site-header nav > ul { display: block; }
   .site-header nav a { display: block; padding: .35rem 0; line-height: 1.35; }
