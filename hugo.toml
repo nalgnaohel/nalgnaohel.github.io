@@ -1,0 +1,32 @@
+baseURL = 'https://nalgnaohel.github.io/'
+locale = 'vi'
+defaultContentLanguage = 'vi'
+title = 'nalgnaohel'
+enableRobotsTXT = true
+
+[params]
+  description = 'Lifelong learner wanna try interesting things'
+  github = 'https://github.com/nalgnaohel'
+  dateFormat = '02/01/2006'
+
+[[menus.main]]
+  name = 'Bài viết'
+  pageRef = '/posts'
+  weight = 10
+[[menus.main]]
+  name = 'Tags'
+  pageRef = '/tags'
+  weight = 20
+[[menus.main]]
+  name = 'Giới thiệu'
+  pageRef = '/about'
+  weight = 30
+
+[permalinks.page]
+  posts = '/posts/:slugorcontentbasename/'
+
+[taxonomies]
+  tag = 'tags'
+
+[markup.highlight]
+  style = 'github-dark'

@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{- if not .Date.IsZero }}
+  <p class="meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.dateFormat }}</time>
+    · {{ .ReadingTime }} phút đọc
+    {{- range .GetTerms "tags" }} · <a href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}
+  </p>
+  {{- end }}
+  {{ .Content }}
+</article>
+{{ end }}
