@@ -21,26 +21,39 @@
 </head>
 <body>
   <header class="site-header{{ if .IsHome }} is-home{{ end }}">
-    {{- if .IsHome }}
-    <div class="masthead">
+    <div class="site-header-inner">
+      {{- if .IsHome }}
       <h1 class="brand">{{ site.Title }}</h1>
-      <p>{{ site.Params.description }}</p>
-    </div>
-    {{- else }}
-    <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
-    {{- end }}
-    <nav>
-      {{- $page := . }}
-      {{- range site.Menus.main }}
-      <a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent .Menu .) ($page.HasMenuCurrent .Menu .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- else }}
+      <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
       {{- end }}
-    </nav>
+      <p class="tagline">{{ site.Params.description }}</p>
+      <nav aria-label="Menu chính">
+        <ul>
+          {{- $page := . }}
+          {{- range site.Menus.main }}
+          <li>
+            <a href="{{ .URL }}"{{ if $page.IsMenuCurrent .Menu . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+            {{- with .Page }}{{ if eq .Section "posts" }}
+            <ul class="nav-posts">
+              {{- range first 10 .RegularPages }}
+              <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+              {{- end }}
+            </ul>
+            {{- end }}{{ end }}
+          </li>
+          {{- end }}
+        </ul>
+      </nav>
+    </div>
   </header>
+  <div class="page">
   <main>{{ block "main" . }}{{ end }}</main>
   <footer class="site-footer">
     <span>© {{ now.Year }} {{ site.Title }}</span>
     <a href="{{ site.Params.github }}">GitHub</a>
     <a href="{{ "/index.xml" | relURL }}">RSS</a>
   </footer>
+  </div>
 </body>
 </html>

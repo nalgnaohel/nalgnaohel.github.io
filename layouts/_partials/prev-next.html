@@ -1,0 +1,10 @@
+{{- if or .PrevInSection .NextInSection }}
+<nav class="prev-next" aria-label="Chuyển bài">
+  {{- with .PrevInSection }}
+  <a class="prev" href="{{ .RelPermalink }}" rel="prev"><small>← Bài trước</small>{{ .Title }}</a>
+  {{- end }}
+  {{- with .NextInSection }}
+  <a class="next" href="{{ .RelPermalink }}" rel="next"><small>Bài sau →</small>{{ .Title }}</a>
+  {{- end }}
+</nav>
+{{- end }}
