@@ -100,3 +100,39 @@ main > h2:first-child { margin-top: 0; }
 @media (max-width: 30rem) {
   .post-list li { display: block; }
 }
+
+/* Castle on the home page, with lace hanging from its lower edge */
+.site-header { z-index: 1; }
+.hero { position: relative; color: light-dark(#0d1b38, #29446f); }
+.castle { display: block; width: 100%; height: clamp(420px, 47vw, 680px); }
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: 36px;
+  background: currentColor;
+  mask: url(/ornaments/lace.svg) 50% 0 / 48px 36px repeat-x;
+}
+
+/* The same skyline, in one colour, above the footer and at the foot of the sidebar */
+.site-footer { position: relative; margin-top: 7.5rem; border-top: 0; }
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: -120px 0 auto;
+  height: 120px;
+  background: var(--border);
+  mask: url(/ornaments/skyline.svg) 50% 100% / 480px 120px repeat-x;
+}
+@media (min-width: 60rem) {
+  .hero { margin-left: -36px; }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 120px;
+    background: #ffffff1f;
+    mask: url(/ornaments/skyline.svg) 20% 100% / 480px 120px no-repeat;
+    pointer-events: none;
+  }
+}

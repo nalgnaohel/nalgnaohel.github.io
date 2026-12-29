@@ -48,6 +48,7 @@
     </div>
   </header>
   <div class="page">
+  {{ block "hero" . }}{{ end }}
   <main>{{ block "main" . }}{{ end }}</main>
   <footer class="site-footer">
     <span>© {{ now.Year }} {{ site.Title }}</span>
