@@ -16,14 +16,23 @@ Nói gọn trong một câu: **dual write chỉ cần khi bạn không đảm b�
 
 ## Bối cảnh
 
-Hệ thống của bọn mình có phần form: user điền, hệ thống lưu lại để sau này họ xem và sửa. Form nằm ở hai service, mỗi bên một DB và một cách lưu riêng. Mình gọi là v1 (cũ) và v2 (mới).
+Để dễ theo dõi, bài này chỉ cần bốn object:
 
-Theo thời gian, khách dùng form nhiều hơn và muốn tự thao tác. Ở v1, muốn có mẫu form mới thì phải nhờ dev. Chỉ v2 đáp ứng được, nên mọi thứ về form được gom về đó. Luồng xem và sửa form cũ vẫn đang sống, nên không thể để yên dữ liệu ở v1. Nói thẳng ra, đây là trả nợ kỹ thuật.
+- **Template:** mẫu form.
+- **Question:** các câu hỏi trong một template.
+- **Submission:** một lần user điền template.
+- **Answer:** câu trả lời cho từng question trong submission đó.
+
+Bốn object này đang nằm ở hai service, mỗi bên một DB và một cách lưu riêng. Mình gọi là v1 (cũ) và v2 (mới).
+
+![Bốn object Template, Question, Submission và Answer có ở cả v1 và v2. Dữ liệu đi từ v1 sang v2 qua luật chuyển.](object.svg)
+
+Ở v1, muốn có template mới thì phải nhờ dev. V2 cho user tự làm việc đó, nên mọi thứ về form được gom về v2. Luồng xem và sửa submission cũ vẫn đang sống, nên không thể để yên dữ liệu ở v1. Nói thẳng ra, đây là trả nợ kỹ thuật.
 
 Vài ràng buộc ảnh hưởng tới thiết kế:
 
 - App và web gọi qua một lớp BFF (backend for frontend). Hơn 10 API phải đổi bên trong BFF, còn app và web vẫn gọi như cũ.
-- Hai bên lưu form khác nhau, nên không chép thẳng được mà phải có luật chuyển.
+- Cùng là question nhưng hai bên lưu khác nhau, ví dụ nhóm câu hỏi dạng lưới. Vì vậy không chép thẳng được mà phải có luật chuyển.
 - App cho điền form offline, có mạng mới gửi lên.
 - Dữ liệu không lớn, traffic ghi thấp.
 
@@ -78,7 +87,7 @@ Nếu bạn định làm theo, hãy kiểm ba điều này trước. Thiếu m�
 
 Job này chỉ đọc và báo lệch, không tự sửa gì. Dev xem từng chỗ rồi sửa tay.
 
-Kết quả trên staging: không có lỗi nào do luật chuyển. Chỗ lệch còn lại là dữ liệu rác, không đi theo luồng nghiệp vụ chuẩn. Bọn mình cũng phân tích dữ liệu production và không thấy ca nào lạ.
+Kết quả trên staging: không có lỗi nào do luật chuyển. Chỗ lệch còn lại là dữ liệu rác, không được tạo ra từ luồng chuẩn. Bọn mình cũng phân tích dữ liệu production và không thấy ca nào lạ.
 
 Loại lỗi mình sợ nhất là lỗi im lặng: form vẫn mở được, không gì gãy, nhưng nội dung sai. Job đối chiếu cũng có điểm mù ở đây. Nếu luật xuôi và luật ngược cùng sai một kiểu, hai cái sai triệt tiêu nhau và job vẫn báo khớp. Vì vậy vẫn cần người mở form hai bên ra xem.
 
