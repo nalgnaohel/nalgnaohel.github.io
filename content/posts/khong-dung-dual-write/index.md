@@ -75,7 +75,7 @@ Cách này chỉ đúng khi không có thay đổi nào lọt lưới. Bọn mì
 |---|---|
 | Bảng nào cũng có trigger cập nhật `updated_at` | Dữ liệu đổi mà thời gian không đổi, cron không thấy |
 | Chỉ xóa mềm | Bản ghi biến mất khỏi bảng, cron không biết để xóa theo |
-| Không có transaction dài | Bản ghi mang thời gian cũ nhưng commit sau khi cron đã quét qua |
+| Transaction ngắn, form ít người ghi lúc cron chạy | Bản ghi mang thời gian cũ nhưng commit sau khi cron đã quét qua |
 
 Nếu bạn định làm theo, hãy kiểm ba điều này trước. Thiếu một cái là cron bỏ sót mà không báo gì.
 
